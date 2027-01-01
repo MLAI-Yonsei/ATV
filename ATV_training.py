@@ -129,7 +129,7 @@ def test_answer(pred_str, ans, natural_prompt):
         first_part = pred_str.split(f"\n{template}")[0]
     except:
         first_part = pred_str
-    numbers = re.findall(r'\d+(?:\.\d+)?(?:/\d+)?(?:,\d{3})*(?:\.\d+)?', first_part)
+    numbers = re.findall(r'(?:(?<![\d)])-)?\d+(?:\.\d+)?(?:/\d+)?(?:,\d{3})*(?:\.\d+)?', first_part)
     return (numbers[-1], 1) if numbers and numbers[-1].strip() == find_answer(ans).strip() else (None, 0)
 
 class StateDB:

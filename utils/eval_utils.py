@@ -19,7 +19,7 @@ def test_answer(pred_str, ans):
         first_part = pred_str.split("\nQ:")[0]
     except:
         first_part = pred_str
-    numbers = re.findall(r'\d+(?:\.\d+)?(?:/\d+)?(?:,\d{3})*(?:\.\d+)?', first_part)
+    numbers = re.findall(r'(?:(?<![\d)])-)?\d+(?:\.\d+)?(?:/\d+)?(?:,\d{3})*(?:\.\d+)?', first_part)
     if len(numbers) >= 1:
         pred_ans = numbers[-1]
     else:
